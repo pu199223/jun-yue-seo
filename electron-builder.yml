@@ -1,0 +1,29 @@
+appId: cn.junyue.seo
+productName: JunYue SEO
+copyright: Copyright © 2026 JunYue
+directories:
+  output: release
+electronDist: node_modules/electron/dist
+files:
+  - dist/**/*
+  - dist-electron/electron/**/*
+  - dist-electron/shared/**/*
+  - package.json
+extraMetadata:
+  main: dist-electron/electron/main.js
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: JunYue SEO
+compression: normal
+asar: true
